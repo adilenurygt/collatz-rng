@@ -1,0 +1,21 @@
+import time
+
+def collatz_rng(count=10, mod=100):
+    seed = int(time.time())
+    numbers = []
+
+    n = seed
+    for _ in range(count):
+        if n % 2 == 0:
+            n = n // 2
+        else:
+            n = 3 * n + 1
+
+        random_like = n % mod
+        numbers.append(random_like)
+
+    return numbers
+
+if __name__ == "__main__":
+    print("Üretilen sözde rastgele sayılar:")
+    print(collatz_rng())
