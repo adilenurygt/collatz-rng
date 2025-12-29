@@ -1,18 +1,21 @@
 import time
 
-def collatz_rng(count=10, mod=100):
-    seed = int(time.time())
+def collatz_step(n):
+    if n % 2 == 0:
+        return n // 2
+    else:
+        return 3 * n + 1
+
+def collatz_rng(count=10, mod=100, seed=None):
+    if seed is None:
+        seed = int(time.time())
+
     numbers = []
-
     n = seed
-    for _ in range(count):
-        if n % 2 == 0:
-            n = n // 2
-        else:
-            n = 3 * n + 1
 
-        random_like = n % mod
-        numbers.append(random_like)
+    for _ in range(count):
+        n = collatz_step(n)
+        numbers.append(n % mod)
 
     return numbers
 
